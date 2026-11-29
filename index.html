@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Vó Vera ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #fff3a6, #c8e4ff, #ffd4db);
+  color: #173c78;
+  text-align: center;
+}
+
+.hero {
+  padding: 60px 20px 30px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 9vw, 65px);
+  margin: 10px 0;
+  color: #245ac0;
+}
+
+.hero h1 span { color: #e33b50; }
+
+.hero p { font-size: 18px; }
+
+.container {
+  max-width: 750px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,.9);
+  padding: 25px;
+  border-radius: 30px;
+  border: 3px solid #ffdb38;
+  box-shadow: 0 10px 30px #00000015;
+}
+
+.photo {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 22px;
+  border: 5px solid white;
+}
+
+h2 { color: #e33b50; }
+
+button {
+  background: #e33b50;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 25px;
+  font-size: 17px;
+  cursor: pointer;
+  margin: 15px;
+  box-shadow: 0 5px 0 #ad273b;
+}
+
+button:hover {
+  transform: scale(1.04);
+}
+
+.letter {
+  display: none;
+  background: #fff9dc;
+  border-radius: 20px;
+  padding: 20px;
+  line-height: 1.8;
+  margin-top: 20px;
+  border: 2px dashed #e33b50;
+}
+
+.letter.open { display: block; }
+
+footer {
+  padding: 30px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: subir 4s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes subir {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div>💛 ✨ 💙 ✨ ❤️</div>
+
+  <h1>
+    Feliz aniversário,<br>
+    <span>Vó Vera!</span>
+  </h1>
+
+  <p>Hoje o mundo merece celebrar você! 🎂</p>
+</header>
+
+<main class="container">
+  <section class="card">
+
+    <img
+      src="foto.jpg"
+      alt="Eu e minha vó Vera"
+      class="photo"
+    >
+
+    <h2>Uma pessoa muito especial ❤️</h2>
+
+    <p>
+      Fiz este cantinho especialmente para você,
+      com todo o carinho do mundo.
+    </p>
+
+    <button onclick="abrirCarta()">
+      💌 Abra sua surpresa
+    </button>
+
+    <div class="letter" id="carta">
+
+      <h2>Para minha Vó Vera ❤️</h2>
+
+      <p>
+        Vó Vera, hoje é seu aniversário e eu queria
+        aproveitar esse dia para dizer o quanto você
+        é especial para mim.
+      </p>
+
+      <p>
+        Obrigado por fazer parte da minha vida,
+        pelos momentos que compartilhamos e por
+        todo o carinho que representa para mim.
+      </p>
+
+      <p>
+        Desejo que sua vida seja repleta de saúde,
+        felicidade, paz, amor e muitos momentos
+        inesquecíveis.
+      </p>
+
+      <p>
+        Que todos os seus dias tenham motivos
+        para sorrir e que você receba todo o
+        carinho que merece.
+      </p>
+
+      <h2>Feliz aniversário, Vó Vera! 💛</h2>
+
+      <p><strong>Te amo! ❤️</strong></p>
+
+      <div>🎂 🎉 🌷 💝 ✨</div>
+
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  <p>Feito com amor para Vó Vera ❤️</p>
+  <p>💛 💙 ❤️</p>
+</footer>
+
+<script>
+function abrirCarta() {
+  document.getElementById("carta").classList.toggle("open");
+
+  for (let i = 0; i < 25; i++) {
+    let coracao = document.createElement("div");
+
+    coracao.className = "heart";
+    coracao.innerHTML = ["❤️", "💛", "💙", "✨"][
+      Math.floor(Math.random() * 4)
+    ];
+
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.fontSize = (20 + Math.random() * 20) + "px";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => coracao.remove(), 4000);
+  }
+}
+</script>
+
+</body>
+</html>
